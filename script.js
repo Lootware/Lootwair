@@ -6,16 +6,15 @@ function showPage(pageId) {
     const navShop = document.getElementById('nav-shop');
 
     if (pageId === 'home') {
-        homePage.style.display = 'flex';
-        shopPage.style.display = 'none';
-        navHome.classList.add('active');
-        navShop.classList.remove('active');
+        if (homePage) homePage.style.display = 'flex';
+        if (shopPage) shopPage.style.display = 'none';
+        if (navHome) navHome.classList.add('active');
+        if (navShop) navShop.classList.remove('active');
     } else if (pageId === 'shop') {
-        homePage.style.display = 'none';
-        shopPage.style.display = 'block';
-        navShop.classList.add('active');
-        navHome.classList.remove('remove');
-        navHome.classList.remove('active');
+        if (homePage) homePage.style.display = 'none';
+        if (shopPage) shopPage.style.display = 'block';
+        if (navShop) navShop.classList.add('active');
+        if (navHome) navHome.classList.remove('active');
     }
 }
 
@@ -26,21 +25,23 @@ function switchView(view) {
     const btnBack = document.getElementById('btn-back');
     const btnPerson = document.getElementById('btn-person');
 
-    // Remove active class from all buttons
-    btnFront.classList.remove('active');
-    btnBack.classList.remove('active');
-    btnPerson.classList.remove('active');
+    if (!mainImg) return;
+
+    // Remove active class from all buttons if they exist
+    if (btnFront) btnFront.classList.remove('active');
+    if (btnBack) btnBack.classList.remove('active');
+    if (btnPerson) btnPerson.classList.remove('active');
 
     // Switch image paths and set active button state
     if (view === 'front') {
         mainImg.src = 'shirt-front.jpg';
-        btnFront.classList.add('active');
+        if (btnFront) btnFront.classList.add('active');
     } else if (view === 'back') {
         mainImg.src = 'shirt-back.jpg';
-        btnBack.classList.add('active');
+        if (btnBack) btnBack.classList.add('active');
     } else if (view === 'person') {
         mainImg.src = 'person.jpg';
-        btnPerson.classList.add('active');
+        if (btnPerson) btnPerson.classList.add('active');
     }
 }
 
@@ -49,11 +50,15 @@ let cart = [];
 
 function toggleCart() {
     const drawer = document.getElementById('cart-drawer');
-    drawer.classList.toggle('open');
+    if (drawer) {
+        drawer.classList.toggle('open');
+    }
 }
 
 function addToCart() {
     const sizeSelect = document.getElementById('size-select');
+    if (!sizeSelect) return;
+    
     const selectedSize = sizeSelect.value;
 
     // Check if item size already exists in cart
@@ -72,9 +77,11 @@ function addToCart() {
 
     updateCartUI();
     
-    // Automatically slide open the cart drawer to show the premium animation
+    // Automatically slide open the cart drawer
     const drawer = document.getElementById('cart-drawer');
-    drawer.classList.add('open');
+    if (drawer) {
+        drawer.classList.add('open');
+    }
 }
 
 function removeFromCart(size) {
@@ -86,6 +93,8 @@ function updateCartUI() {
     const itemsContainer = document.getElementById('cart-items-container');
     const cartCountBadge = document.getElementById('cart-count');
     const totalElement = document.getElementById('cart-total-price');
+
+    if (!itemsContainer) return;
 
     itemsContainer.innerHTML = '';
     let totalItems = 0;
@@ -112,11 +121,12 @@ function updateCartUI() {
         });
     }
 
-    cartCountBadge.innerText = totalItems;
-    totalElement.innerText = `$${totalPrice.toFixed(2)}`;
+    if (cartCountBadge) cartCountBadge.innerText = totalItems;
+    if (totalElement) totalElement.innerText = `$${totalPrice.toFixed(2)}`;
 }
 
-// --- Stripe Checkout Sandbox Execution ---
+// --- Stripe Checkout Execution ---
+// Note: Substitute these placeholder URLs with your live production Stripe payment links when ready.
 const stripeLinks = {
     'S': 'https://buy.stripe.com/test_6oE0160WlbXl1I43cc',
     'M': 'https://buy.stripe.com/test_00g4hmeph0mD5Yk3cd',
@@ -130,12 +140,13 @@ function checkout() {
         return;
     }
 
-    // Grab the primary item size currently selected in the user's checkout session
-    const firstCartItem = cart[0].size;
-    const directCheckoutUrl = stripeLinks[firstCartItem];
+    // Grab the size of the first item in the cart to determine the checkout link
+    const firstCartItemSize = cart[0].size;
+    const directCheckoutUrl = stripeLinks[firstCartItemSize];
 
     if (directCheckoutUrl) {
-        window.location.href = directCheckoutUrl;
+        // Force an explicit top-level window redirect to bypass any iframe or security sandboxing
+        window.location.assign(directCheckoutUrl);
     } else {
         alert("Checkout configuration error. Please choose another size.");
     }
