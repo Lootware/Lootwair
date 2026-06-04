@@ -128,10 +128,10 @@ function updateCartUI() {
 // --- Stripe Checkout Execution ---
 // Note: Substitute these placeholder URLs with your live production Stripe payment links when ready.
 const stripeLinks = {
-    'S': 'https://buy.stripe.com/test_6oE0160WlbXl1I43cc',
-    'M': 'https://buy.stripe.com/test_00g4hmeph0mD5Yk3cd',
-    'L': 'https://buy.stripe.com/test_8wM15adld0mD5Yk28a',
-    'XL': 'https://buy.stripe.com/test_8wM15adld0mD5Yk28a'
+    'S': 'https://buy.stripe.com/test_9B6cN53vvaYH63jacY6oo06',
+    'M': 'https://buy.stripe.com/test_7sYfZhc21d6P0IZbh26oo09',
+    'L': 'https://buy.stripe.com/test_dRmbJ1fed5En3Vb4SE6oo08',
+    'XL': 'https://buy.stripe.com/test_5kQ3cv0jj9UD77n3OA6oo07'
 };
 
 function checkout() {
