@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OG Vintage Creator Tee | Loot Wair</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="logo">LOOT WAIR</div>
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="product.html" class="active">Shop</a>
+        </nav>
+        <div class="cart-icon" id="cartIcon">
+            <span>🛒</span>
+            <span id="cartCount" class="cart-badge">0</span>
+        </div>
+    </header>
+
+    <main class="store-container">
+        <div class="product-grid">
+            
+            <div class="image-viewer">
+                <div class="main-image-container">
+                    <img id="mainProductImage" src="shirt-front.jpg" alt="OG Vintage Creator Tee - Front View">
+                </div>
+                <div class="view-toggles">
+                    <button type="button" class="view-btn active" id="viewFrontBtn">Front View</button>
+                    <button type="button" class="view-btn" id="viewBackBtn">Back View</button>
+                    <button type="button" class="view-btn" id="viewPersonBtn">Person</button>
+                </div>
+            </div>
+
+            <div class="product-info">
+                <span class="tag">LIMITED DROP</span>
+                <h1 class="product-title">OG Vintage Creator Tee</h1>
+                <p class="price" id="productPrice">$25.99</p>
+                
+                <p class="description">
+                    Heavyweight, premium garment-dyed vintage black finish featuring a relaxed fit. 
+                    Built with signature chest and back graffiti typography graphics. 100% ring-spun cotton 
+                    for ultimate comfort and durability.
+                </p>
+
+                <div class="option-group">
+                    <label for="sizeSelect">Select Size:</label>
+                    <select id="sizeSelect">
+                        <option value="" disabled selected>Choose your size...</option>
+                        <option value="S">Small (S) - $25.99</option>
+                        <option value="M">Medium (M) - $25.99</option>
+                        <option value="L">Large (L) - $25.99</option>
+                        <option value="XL">Extra Large (XL) - $25.99</option>
+                    </select>
+                </div>
+
+                <button type="button" class="add-to-cart-btn" id="addToCart">Add To Cart</button>
+            </div>
+
+        </div>
+    </main>
+
+    <div class="cart-drawer" id="cartDrawer">
+        <div class="cart-header">
+            <h3>Your Cart</h3>
+            <button class="close-cart" id="closeCart">✕</button>
+        </div>
+        
+        <div class="cart-body" id="cartItems">
+            <p class="empty-message">Your cart is empty</p>
+        </div>
+
+        <div class="cart-footer">
+            <div class="total-row">
+                <span>Total:</span>
+                <span id="cartTotal">$0.00</span>
+            </div>
+            <button type="button" class="checkout-btn" id="proceedToCheckout">Proceed to Checkout</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
